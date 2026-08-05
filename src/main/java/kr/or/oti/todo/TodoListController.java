@@ -9,6 +9,8 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import kr.or.oti.todo.service.TodoService;
+
 /**
  * Servlet implementation class TodoListController
  */
@@ -24,5 +26,9 @@ public class TodoListController extends HttpServlet {
 		RequestDispatcher rd = request.getRequestDispatcher("/WEB-INF/todo/list.jsp");
 		rd.forward(request, response);
 	}
-
+	
+	public static void main(String [] args) {
+		List(TodoDTO) list = TodoService.INSTANCE.getList();
+		System.out.println(list);
+	}
 }

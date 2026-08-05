@@ -8,6 +8,9 @@
 </head>
 <body>
 <h1>할일 목록</h1>
+
+${list}
+
 <ul>
 	<li>
 		<a href="${pageContext.request.contextPath}/todo/read?tid=1">1.</a> 할일 목록 구현 2026-08-05 NOT YET</li>
