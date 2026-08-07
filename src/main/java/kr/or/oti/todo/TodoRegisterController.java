@@ -1,6 +1,7 @@
 package kr.or.oti.todo;
 
 import java.io.IOException;
+import java.time.LocalDate;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -8,6 +9,10 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+import kr.or.oti.todo.dto.TodoDTO;
+import kr.or.oti.todo.service.TodoService;
 
 /**
  * Servlet implementation class TodoRegisterController
@@ -26,6 +31,23 @@ public class TodoRegisterController extends HttpServlet {
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		//할일 등록 한다
+		
+		String title = request.getParameter("title");
+		String dueDate = request.getParameter("dueDate");
+
+		System.out.println("title = " + title);
+		System.out.println("dueDate = " + dueDate);
+		TodoDTO todoDTO = TodoDTO.builder()
+				.title(title)
+				.dueDate(LocalDate.parse(dueDate))
+				.build();
+		
+		try {
+			TodoService.INSTANCE.register(todoDTO);
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		
 		//할일 등록 목록으로 이동한다 
 		response.sendRedirect("/todo/list");

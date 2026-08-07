@@ -1,5 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
+    
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -63,20 +66,29 @@
 </head>
 <body>
 
+	<c:if test="${param.result == 'error'}">
+		<div>
+			아이디 또는 비밀번호를 확인해주세요 
+		</div>
+	</c:if>
+
     <div class="login-box">
         <h2>로그인</h2>
         <!-- 컨트롤러로 데이터를 보내기 위해 action과 method 지정 -->
-        <form id="loginForm" action="${pageContext.request.contextPath}/member/loginProcess" method="post">
+        <form id="loginForm" action="${pageContext.request.contextPath}/login" method="post">
             <div class="input-group">
                 <label for="loginId">아이디</label>
-                <input type="text" id="loginId" name="loginId" placeholder="아이디를 입력하세요">
+                <input type="text" id="loginId" name="loginId" placeholder="아이디를 입력하세요" value="kosa">
             </div>
 
             <div class="input-group">
                 <label for="loginPw">비밀번호</label>
-                <input type="password" id="loginPw" name="loginPw" placeholder="비밀번호를 입력하세요">
+                <input type="password" id="loginPw" name="loginPw" placeholder="비밀번호를 입력하세요" value="kosa1004">
             </div>
-
+			
+			<input type="checkbox" name="auto" id="auto" value="on" checked="checked">
+			<label for="auto">자동 로그인</label>
+			 
             <button type="submit" class="login-btn">로그인</button>
         </form>
     </div>
